@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
-<title>오늘의 살림픽 | 상품 모음</title>
-<meta name="description" content="오늘의 살림픽에서 소개한 생활템을 번호로 찾아보는 상품 모음 페이지입니다. 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<title>오늘의 살림픽 | 생활템·계절가전 번호별 모음</title>
+<meta name="description" content="오늘의 살림픽에서 소개한 생활템을 번호·이름·카테고리로 찾아보는 상품 모음 페이지입니다. 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<link rel="canonical" href="https://screechaicreator-debug.github.io/salimpick-links/">
+<!-- Open Graph / X(Twitter) 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="오늘의 살림픽">
+<meta property="og:title" content="오늘의 살림픽 | 생활템·계절가전 번호별 모음">
+<meta property="og:description" content="오늘의 살림픽에서 소개한 생활템을 번호·이름·카테고리로 찾아보는 상품 모음 페이지입니다. 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<meta property="og:url" content="https://screechaicreator-debug.github.io/salimpick-links/">
+<meta property="og:image" content="https://screechaicreator-debug.github.io/salimpick-links/og-cover-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘의 살림픽 — 생활템·계절가전 번호별 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘의 살림픽 | 생활템·계절가전 번호별 모음">
+<meta name="twitter:description" content="오늘의 살림픽에서 소개한 생활템을 번호·이름·카테고리로 찾아보는 상품 모음 페이지입니다.">
+<meta name="twitter:image" content="https://screechaicreator-debug.github.io/salimpick-links/og-cover-1200x630.png">
+<meta name="twitter:image:alt" content="오늘의 살림픽 — 생활템·계절가전 번호별 모음">
 <!-- Google tag (gtag.js) — GA4 속성 salimpick-links / 측정 ID G-TPDCQVSMJ2 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TPDCQVSMJ2"></script>
 <script>
@@ -156,6 +174,44 @@
     margin:8px 4px 0;font-size:12.5px;color:var(--muted);
   }
 
+  /* ---------- 카테고리 필터 탭 ---------- */
+  .filters{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+    margin:12px 0 0;
+    padding:2px 0 0;
+  }
+  .chip{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:40px;
+    padding:0 10px;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    background:var(--white);
+    color:var(--muted);
+    font:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;
+    white-space:nowrap;cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s, box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip:hover{border-color:var(--sage);color:var(--sage-dark)}
+  .chip:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+  .chip .chip-count{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:22px;height:22px;padding:0 6px;
+    border-radius:999px;
+    background:var(--cream-deep);color:var(--muted);
+    font-size:12px;font-weight:800;letter-spacing:0;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--sage);border-color:var(--sage);color:#fff;
+    box-shadow:0 4px 12px rgba(78,109,89,.24);
+  }
+  .chip[aria-pressed="true"] .chip-count{background:rgba(255,255,255,.26);color:#fff}
+  @media (min-width:600px){
+    .filters{display:flex;flex-wrap:wrap}
+    .chip{flex:0 0 auto;padding:0 14px}
+  }
+
   /* ---------- 상품 카드 ---------- */
   .list{display:flex;flex-direction:column;gap:16px;margin-top:10px}
   .card{
@@ -258,6 +314,15 @@
     font-size:14.5px;
   }
   .empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  .empty-reset{
+    margin-top:14px;
+    min-height:42px;padding:0 18px;
+    border:1.5px solid var(--sage);border-radius:999px;
+    background:var(--white);color:var(--sage-dark);
+    font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    transition:background .15s;
+  }
+  .empty-reset:hover{background:var(--sage-soft)}
 
   /* ---------- 푸터 ---------- */
   footer{
@@ -287,6 +352,19 @@
     .wrap{padding-left:20px;padding-right:20px}
     header.hero{padding-top:34px}
     h1{font-size:33px}
+  }
+  @media (min-width:960px){
+    .wrap{max-width:1040px;padding:0 28px 56px}
+    header.hero{
+      display:grid;grid-template-columns:1fr auto;align-items:center;
+      gap:14px 24px;padding:36px 2px 6px;
+    }
+    header.hero .brand{grid-column:1;grid-row:1}
+    header.hero .yt-btn{grid-column:2;grid-row:1;justify-self:end;margin-top:0}
+    header.hero .intro{grid-column:1 / -1;grid-row:2;margin-top:0;max-width:720px}
+    .search-box{max-width:720px}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+    .list .empty, .list .loading{grid-column:1 / -1}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
@@ -324,7 +402,7 @@
     </a>
   </header>
 
-  <section class="search" aria-label="상품 검색">
+  <section class="search" aria-label="상품 검색 및 카테고리 필터">
     <div class="search-box">
       <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/>
@@ -333,9 +411,10 @@
       <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
              placeholder="번호·상품명 검색 (예: #01, 온수매트)"
              autocomplete="off" autocorrect="off" spellcheck="false"
-             aria-label="번호 또는 상품명으로 검색">
+             aria-label="번호, 상품명, 옵션 키워드로 검색">
       <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
     </div>
+    <div id="catTabs" class="filters" role="group" aria-label="카테고리로 골라보기"></div>
     <p id="resultCount" class="result-count" aria-live="polite"></p>
   </section>
 
@@ -363,6 +442,7 @@
     {
       "no": "01",
       "title": "일월 숲속애 온수매트 싱글 (100×200cm)",
+      "category": "난방·보온",
       "price": "119,000원",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "로켓배송",
@@ -375,6 +455,7 @@
     {
       "no": "02",
       "title": "알로코리아 휴대용 충전식 손난로 보조배터리 알밤 (WM503, 베이지)",
+      "category": "난방·보온",
       "price": "25,300원",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "로켓배송",
@@ -387,6 +468,7 @@
     {
       "no": "03",
       "title": "풀라스 UV 살균 대용량 무선 미니 가습기 (FL-HF1000, 민트)",
+      "category": "가전·데스크",
       "price": "44,890원",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "판매자로켓",
@@ -399,6 +481,7 @@
     {
       "no": "04",
       "title": "승봉통상 따스미 미니온풍기 (SEH-3018, 화이트)",
+      "category": "난방·보온",
       "price": "31,380원",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "무료배송",
@@ -411,6 +494,7 @@
     {
       "no": "05",
       "title": "에어보나 판넬식 접이식 파티션 히터 (AB-992PH, 혼합색상)",
+      "category": "난방·보온",
       "price": "가격은 링크에서 확인",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "로켓배송",
@@ -422,6 +506,7 @@
     {
       "no": "06",
       "title": "뽁순이 물없이 붙이는 더블 7중 뽁뽁이 단열에어캡 (별무늬, 1×5m, 두께 25mm)",
+      "category": "생활·단열",
       "price": "가격은 링크에서 확인",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "로켓배송",
@@ -433,6 +518,7 @@
     {
       "no": "07",
       "title": "셀루미 카본 히팅 필름 데스크 매트 (SEL-TH834W, 매트블랙, 전원코드 1.5m)",
+      "category": "난방·보온",
       "price": "가격은 링크에서 확인",
       "checked_date": "2026-12-30 확인 기준 · 변동 가능",
       "badge": "로켓배송",
@@ -447,8 +533,10 @@
   var searchEl = document.getElementById("searchInput");
   var clearEl = document.getElementById("clearBtn");
   var countEl = document.getElementById("resultCount");
+  var catTabsEl = document.getElementById("catTabs");
 
   var products = [];
+  var activeCategory = "all";
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -546,32 +634,88 @@
     );
   }
 
+  function categoryOf(p) {
+    return (p && p.category) ? String(p.category) : "기타";
+  }
+
+  // 상품 데이터에 있는 카테고리만, 정해진 순서대로 탭으로 만든다.
+  var CATEGORY_ORDER = ["난방·보온", "가전·데스크", "생활·단열"];
+
+  function renderTabs() {
+    var counts = {};
+    products.forEach(function (p) {
+      var c = categoryOf(p);
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    var names = CATEGORY_ORDER.filter(function (c) { return counts[c]; });
+    Object.keys(counts).forEach(function (c) {
+      if (names.indexOf(c) === -1) names.push(c);
+    });
+    if (activeCategory !== "all" && names.indexOf(activeCategory) === -1) {
+      activeCategory = "all";
+    }
+
+    var html =
+      '<button class="chip" type="button" data-cat="all" aria-pressed="' +
+        (activeCategory === "all" ? "true" : "false") + '">전체' +
+        '<span class="chip-count">' + products.length + '</span></button>';
+    html += names.map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + esc(c) + '" aria-pressed="' +
+        (activeCategory === c ? "true" : "false") + '">' + esc(c) +
+        '<span class="chip-count">' + counts[c] + '</span></button>';
+    }).join("");
+    catTabsEl.innerHTML = html;
+  }
+
   function matches(p, q) {
     if (!q) return true;
-    var hay = [p.no, "#" + (p.no || ""), p.title, p.summary, p.badge, p.price]
+    var hay = [
+      p.no, "#" + (p.no || ""), p.title, p.summary, p.badge, p.price,
+      categoryOf(p), (p.keywords || []).join(" ")
+    ]
       .join(" ")
       .toLowerCase()
       .replace(/\s+/g, " ");
-    var needles = q.toLowerCase().replace(/#/g, " ").split(/\s+/).filter(Boolean);
+    var needles = q.toLowerCase().replace(/#/g, " ").split(/\s+/).filter(Boolean)
+      .map(function (n) {
+        // "05번"처럼 번호 뒤에 '번'을 붙여도 찾을 수 있게
+        var stripped = n.replace(/번$/, "");
+        return stripped || n;
+      });
     return needles.every(function (n) { return hay.indexOf(n) !== -1; });
   }
 
   function render() {
     var q = (searchEl.value || "").trim();
-    var filtered = products.filter(function (p) { return matches(p, q); });
+    var filtered = products.filter(function (p) {
+      return (activeCategory === "all" || categoryOf(p) === activeCategory) && matches(p, q);
+    });
 
     clearEl.classList.toggle("show", q.length > 0);
-    countEl.textContent = q
-      ? "검색 결과 " + filtered.length + "개 (전체 " + products.length + "개)"
+
+    var labelParts = [];
+    if (q) labelParts.push("검색 결과 " + filtered.length + "개");
+    if (activeCategory !== "all") labelParts.push(activeCategory + " " + filtered.length + "개");
+    countEl.textContent = labelParts.length
+      ? labelParts.join(" · ") + " (전체 " + products.length + "개)"
       : "전체 " + products.length + "개 상품";
 
     if (!filtered.length) {
+      var detail = q ? "‘" + esc(q) + "’에 맞는 상품이 없어요." : "이 조건에 맞는 상품이 없어요.";
       listEl.innerHTML =
         '<div class="empty"><strong>찾는 상품이 없어요</strong>' +
-        '번호(예: #01)나 상품명 일부로 다시 검색해 보세요.</div>';
+        detail + '<br>번호(예: #01)나 상품명 일부로 다시 검색해 보세요.' +
+        '<br><button type="button" class="empty-reset" data-action="reset">검색·필터 초기화</button></div>';
       return;
     }
     listEl.innerHTML = filtered.map(cardHtml).join("");
+  }
+
+  function resetAll() {
+    searchEl.value = "";
+    activeCategory = "all";
+    renderTabs();
+    render();
   }
 
   function sortNewestFirst(arr) {
@@ -589,10 +733,12 @@
       .then(function (data) {
         var arr = normalize(data);
         products = sortNewestFirst(arr.length ? arr : FALLBACK_PRODUCTS);
+        renderTabs();
         render();
       })
       .catch(function () {
         products = sortNewestFirst(FALLBACK_PRODUCTS);
+        renderTabs();
         render();
       });
   }
@@ -622,6 +768,27 @@
     }
   }
   listEl.addEventListener("click", trackClick);
+  listEl.addEventListener("click", function (ev) {
+    var el = ev.target;
+    while (el && el !== listEl && !(el.getAttribute && el.getAttribute("data-action") === "reset")) {
+      el = el.parentNode;
+    }
+    if (el && el !== listEl) {
+      resetAll();
+      searchEl.focus();
+    }
+  });
+
+  catTabsEl.addEventListener("click", function (ev) {
+    var el = ev.target;
+    while (el && el !== catTabsEl && !(el.getAttribute && el.getAttribute("data-cat"))) {
+      el = el.parentNode;
+    }
+    if (!el || el === catTabsEl) return;
+    activeCategory = el.getAttribute("data-cat") || "all";
+    renderTabs();
+    render();
+  });
 
   searchEl.addEventListener("input", render);
   clearEl.addEventListener("click", function () {
