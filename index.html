@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>오늘의 살림픽 | 상품 모음</title>
+<meta name="description" content="오늘의 살림픽에서 소개한 생활템을 번호로 찾아보는 상품 모음 페이지입니다. 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --cream:#FAF7F2;
+    --cream-deep:#F1EBE1;
+    --sage:#6B8E78;
+    --sage-dark:#4E6D59;
+    --sage-soft:#E6EEE8;
+    --terracotta:#C86D51;
+    --terracotta-dark:#AE583E;
+    --terracotta-soft:#F8E6DE;
+    --ink:#2C2A26;
+    --muted:#6E685E;
+    --line:#E4DCCF;
+    --white:#FFFFFF;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(60,48,32,.08);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 480px at 85% -60px, rgba(107,142,120,.14), transparent 70%),
+      radial-gradient(900px 420px at -10% 220px, rgba(200,109,81,.10), transparent 70%),
+      var(--cream);
+    color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    min-height:100vh;
+  }
+  a{color:inherit}
+
+  /* ---------- 상단 고정 대가성 안내 배너 ---------- */
+  .disclosure{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--terracotta-soft);
+    border-bottom:1px solid rgba(200,109,81,.30);
+    color:#7C3F2B;
+    font-size:12.5px;
+    line-height:1.45;
+    text-align:center;
+    padding:8px 14px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+    font-weight:500;
+  }
+  .disclosure strong{font-weight:700}
+
+  .wrap{
+    width:100%;
+    max-width:560px;
+    margin:0 auto;
+    padding:0 16px 44px;
+  }
+
+  /* ---------- 헤더 ---------- */
+  header.hero{padding:26px 2px 10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    flex:0 0 auto;
+    width:52px;height:52px;
+    border-radius:16px;
+    background:linear-gradient(145deg,var(--sage) 0%, #557865 100%);
+    display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(78,109,89,.28);
+  }
+  .brand-mark svg{width:30px;height:30px;display:block}
+  .brand-kicker{margin:0 0 1px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--sage-dark);text-transform:uppercase}
+  h1{margin:0;font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .intro{margin:14px 2px 0;font-size:15px;color:var(--muted);word-break:keep-all}
+  .yt-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:16px;
+    min-height:44px;
+    padding:0 16px;
+    border-radius:999px;
+    background:var(--white);
+    border:1.5px solid var(--sage);
+    color:var(--sage-dark);
+    font-size:14.5px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 3px 10px rgba(78,109,89,.12);
+    transition:background .15s, transform .15s;
+  }
+  .yt-btn:hover{background:var(--sage-soft)}
+  .yt-btn:active{transform:scale(.98)}
+  .yt-btn .play{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--terracotta);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .yt-btn .play svg{width:9px;height:9px;margin-left:1px;display:block}
+
+  /* ---------- 검색 ---------- */
+  .search{padding:14px 0 6px}
+  .search-box{
+    position:relative;
+    display:flex;align-items:center;
+    background:var(--white);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(60,48,32,.05);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search-box:focus-within{
+    border-color:var(--sage);
+    box-shadow:0 0 0 3px rgba(107,142,120,.18);
+  }
+  .search-box .icon{
+    position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    width:19px;height:19px;color:var(--muted);pointer-events:none;
+  }
+  #searchInput{
+    flex:1;
+    width:100%;
+    border:0;outline:0;background:transparent;
+    min-height:48px;
+    padding:0 42px 0 42px;
+    font:inherit;font-size:16px;color:var(--ink);
+    border-radius:14px;
+    -webkit-appearance:none;appearance:none;
+  }
+  #searchInput::placeholder{color:#9A9488}
+  #searchInput::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .clear-btn{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border:0;border-radius:50%;
+    background:var(--cream-deep);color:var(--muted);
+    font-size:15px;line-height:1;cursor:pointer;display:none;
+  }
+  .clear-btn.show{display:block}
+  .result-count{
+    margin:8px 4px 0;font-size:12.5px;color:var(--muted);
+  }
+
+  /* ---------- 상품 카드 ---------- */
+  .list{display:flex;flex-direction:column;gap:16px;margin-top:10px}
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card-top{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px 0;
+  }
+  .no-badge{
+    display:inline-flex;align-items:center;
+    font-weight:800;font-size:14px;letter-spacing:.02em;
+    color:var(--sage-dark);
+    background:var(--sage-soft);
+    border-radius:999px;
+    padding:5px 11px;
+  }
+  .ship-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12px;font-weight:700;color:var(--terracotta-dark);
+    background:var(--terracotta-soft);
+    border-radius:999px;
+    padding:5px 10px;
+    white-space:nowrap;
+  }
+  .ship-badge svg{width:13px;height:13px}
+
+  .media{
+    margin:12px 16px 0;
+    border-radius:14px;
+    background:linear-gradient(140deg,var(--sage-soft) 0%, #F4F0E7 55%, var(--terracotta-soft) 100%);
+    aspect-ratio:16/9;
+    display:grid;place-items:center;
+    overflow:hidden;
+  }
+  .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .media .placeholder{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    color:var(--sage-dark);
+  }
+  .media .placeholder svg{width:46px;height:46px;opacity:.85}
+  .media .placeholder span{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+
+  .card-body{padding:14px 16px 16px}
+  .title{margin:0;font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+  .list-price{font-size:13.5px;color:var(--muted);font-weight:500}
+  .checked{margin:7px 0 0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .checked svg{width:13px;height:13px;flex:0 0 auto;color:var(--sage)}
+  .summary{
+    margin:12px 0 0;
+    padding:11px 13px;
+    background:var(--cream);
+    border-radius:12px;
+    font-size:14px;line-height:1.55;color:#4A463F;
+    word-break:keep-all;
+  }
+  .actions{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;
+    padding:0 16px;
+    border-radius:14px;
+    font-size:16px;font-weight:700;
+    text-decoration:none;
+    letter-spacing:-.01em;
+    text-align:center;
+    transition:transform .12s, background .15s, box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:var(--terracotta);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(200,109,81,.32);
+  }
+  .btn-primary:hover{background:var(--terracotta-dark)}
+  .btn-primary svg{width:17px;height:17px;flex:0 0 auto}
+  .btn-secondary{
+    background:var(--white);
+    color:var(--sage-dark);
+    border:1.5px solid var(--sage);
+  }
+  .btn-secondary:hover{background:var(--sage-soft)}
+  .btn-secondary svg{width:16px;height:16px;flex:0 0 auto}
+  .note{margin:11px 0 0;font-size:11.5px;line-height:1.5;color:#8A8478;word-break:keep-all}
+
+  .empty{
+    text-align:center;
+    padding:44px 18px;
+    background:var(--white);
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    color:var(--muted);
+    font-size:14.5px;
+  }
+  .empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+  /* ---------- 푸터 ---------- */
+  footer{
+    margin-top:30px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    font-size:12px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  footer p{margin:0 0 6px}
+  footer .foot-disclosure{
+    display:inline-block;
+    background:var(--terracotta-soft);
+    color:#7C3F2B;
+    border-radius:10px;
+    padding:7px 12px;
+    margin-top:4px;
+    font-weight:500;
+  }
+  footer .copy{margin-top:14px;font-weight:700;color:var(--sage-dark);letter-spacing:.01em}
+
+  .loading{padding:34px 0;text-align:center;color:var(--muted);font-size:14px}
+
+  @media (min-width:600px){
+    .wrap{padding-left:20px;padding-right:20px}
+    header.hero{padding-top:34px}
+    h1{font-size:33px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="disclosure" role="note">
+  이 페이지의 링크는 <strong>쿠팡 파트너스 활동의 일환</strong>으로, 이에 따른 일정액의 수수료를 제공받습니다.
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 11.5 12 5l7 6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.8 10.5V18a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-7.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 15.3c-.5-2 .9-3.6 3-3.8.1 2-1.1 3.5-3 3.8Zm0 0c.4-1.6-.7-3-2.5-3.3-.2 1.7.8 3 2.5 3.3Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-kicker">생활템 큐레이션</p>
+        <h1>오늘의 살림픽</h1>
+      </div>
+    </div>
+    <p class="intro">일상 속 쓸모 있는 생활템과 계절 가전을 꼼꼼하게 골라 짧게 정리해 드려요. 영상에서 본 상품은 번호(#01)나 이름으로 바로 찾아보세요.</p>
+    <a class="yt-btn" href="https://www.youtube.com/@오늘의살림픽픽" target="_blank" rel="noopener noreferrer" aria-label="유튜브 채널 오늘의살림픽 열기">
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 10 12" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 10 6 0 12Z" fill="#fff"/></svg>
+      </span>
+      YouTube @오늘의살림픽픽
+    </a>
+  </header>
+
+  <section class="search" aria-label="상품 검색">
+    <div class="search-box">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/>
+        <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="번호·상품명 검색 (예: #01, 온수매트)"
+             autocomplete="off" autocorrect="off" spellcheck="false"
+             aria-label="번호 또는 상품명으로 검색">
+      <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <p id="resultCount" class="result-count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="list" class="list">
+      <div class="loading">상품을 불러오는 중…</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>가격·재고는 각 상품의 확인일 기준이며, 쿠팡 접속 시점에 따라 달라질 수 있습니다.</p>
+    <p class="foot-disclosure">이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 오늘의 살림픽</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // products.json 을 불러오지 못했을 때(오프라인·일시 오류)를 대비한 인라인 사본.
+  // 새 상품은 products.json 에 추가하는 것이 원칙이며, 이 사본은 최신 상태를 유지한다.
+  var FALLBACK_PRODUCTS = [
+    {
+      "no": "01",
+      "title": "일월 숲속애 온수매트 싱글 (100×200cm)",
+      "price": "119,000원",
+      "list_price": "정가 197,800원 (39%)",
+      "checked_date": "2026-12-30 확인 기준 · 변동 가능",
+      "badge": "로켓배송",
+      "summary": "물통 1L · 1도 단위 온도조절 · 과열방지/수위센서 표기 · 리뷰 1.1만+",
+      "coupang_url": "https://link.coupang.com/a/jTeH3BK9eK",
+      "shorts_url": "https://www.youtube.com/shorts/uPVQIXH464s",
+      "image_url": "",
+      "note": "※ 가격·재고는 쿠팡 접속 시점에 따라 달라질 수 있으며, 개인 쿠폰가는 제외된 기준입니다."
+    }
+  ];
+
+  var listEl = document.getElementById("list");
+  var searchEl = document.getElementById("searchInput");
+  var clearEl = document.getElementById("clearBtn");
+  var countEl = document.getElementById("resultCount");
+
+  var products = [];
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normalize(data) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.products)) return data.products;
+    return [];
+  }
+
+  function safeUrl(u) {
+    // http/https 링크만 허용
+    return /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+  }
+
+  var ICON_PLACEHOLDER =
+    '<div class="placeholder" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M4 9.5 12 3l8 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M6 8.8V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M12 16.5c-.6-2.2 1-4 3.4-4.2.1 2.2-1.3 3.9-3.4 4.2Zm0 0c.5-1.8-.8-3.4-2.8-3.7-.2 1.9.9 3.4 2.8 3.7Z" fill="currentColor"/>' +
+      '</svg>' +
+      '<span>오늘의 살림픽</span>' +
+    '</div>';
+
+  function cardHtml(p) {
+    var no = esc(p.no || "");
+    var title = esc(p.title || "");
+    var price = esc(p.price || "");
+    var listPrice = esc(p.list_price || "");
+    var checked = esc(p.checked_date || "");
+    var badge = esc(p.badge || "");
+    var summary = esc(p.summary || "");
+    var note = esc(p.note || "");
+    var coupang = esc(safeUrl(p.coupang_url));
+    var shorts = esc(safeUrl(p.shorts_url));
+    var img = /^https?:\/\//i.test(String(p.image_url || "")) ? esc(p.image_url) : "";
+
+    var media = img
+      ? '<div class="media"><img src="' + img + '" alt="' + title + '" loading="lazy" decoding="async"></div>'
+      : '<div class="media">' + ICON_PLACEHOLDER + '</div>';
+
+    var shipBadge = badge
+      ? '<span class="ship-badge">' +
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+            '<circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/>' +
+            '<circle cx="17.5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/>' +
+          '</svg>' + badge + '</span>'
+      : '';
+
+    var listPriceHtml = listPrice ? '<span class="list-price">' + listPrice + '</span>' : '';
+    var shortsBtn = (shorts !== "#")
+      ? '<a class="btn btn-secondary" href="' + shorts + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<rect x="3" y="5" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="1.7"/>' +
+            '<path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>' +
+          '</svg>쇼츠 다시 보기</a>'
+      : '';
+
+    return (
+      '<article class="card" data-no="' + no + '">' +
+        '<div class="card-top">' +
+          '<span class="no-badge">#' + no + '</span>' +
+          shipBadge +
+        '</div>' +
+        media +
+        '<div class="card-body">' +
+          '<h2 class="title">' + title + '</h2>' +
+          '<div class="price-row"><span class="price">' + price + '</span>' + listPriceHtml + '</div>' +
+          '<p class="checked">' +
+            '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>' +
+              '<path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>' + checked +
+          '</p>' +
+          (summary ? '<p class="summary">' + summary + '</p>' : '') +
+          '<div class="actions">' +
+            '<a class="btn btn-primary" href="' + coupang + '" target="_blank" rel="sponsored noopener noreferrer">' +
+              '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
+                '<path d="M8.5 8V6.8a3.5 3.5 0 0 1 7 0V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+              '</svg>쿠팡에서 가격 확인하기</a>' +
+            shortsBtn +
+          '</div>' +
+          (note ? '<p class="note">' + note + '</p>' : '') +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function matches(p, q) {
+    if (!q) return true;
+    var hay = [p.no, "#" + (p.no || ""), p.title, p.summary, p.badge, p.price]
+      .join(" ")
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+    var needles = q.toLowerCase().replace(/#/g, " ").split(/\s+/).filter(Boolean);
+    return needles.every(function (n) { return hay.indexOf(n) !== -1; });
+  }
+
+  function render() {
+    var q = (searchEl.value || "").trim();
+    var filtered = products.filter(function (p) { return matches(p, q); });
+
+    clearEl.classList.toggle("show", q.length > 0);
+    countEl.textContent = q
+      ? "검색 결과 " + filtered.length + "개 (전체 " + products.length + "개)"
+      : "전체 " + products.length + "개 상품";
+
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<div class="empty"><strong>찾는 상품이 없어요</strong>' +
+        '번호(예: #01)나 상품명 일부로 다시 검색해 보세요.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(cardHtml).join("");
+  }
+
+  function load() {
+    fetch("products.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var arr = normalize(data);
+        products = arr.length ? arr : FALLBACK_PRODUCTS;
+        render();
+      })
+      .catch(function () {
+        products = FALLBACK_PRODUCTS;
+        render();
+      });
+  }
+
+  searchEl.addEventListener("input", render);
+  clearEl.addEventListener("click", function () {
+    searchEl.value = "";
+    searchEl.focus();
+    render();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
