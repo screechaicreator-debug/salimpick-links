@@ -368,7 +368,7 @@
       "summary": "물통 1L · 1도 단위 온도조절 · 과열방지/수위센서 표기 · 리뷰 1.1만+",
       "coupang_url": "https://link.coupang.com/a/jTeH3BK9eK",
       "shorts_url": "https://www.youtube.com/shorts/GBdMb45J8UY",
-      "image_url": "",
+      "image_url": "./assets/01-ilwol.jpg",
       "note": "※ 가격·재고는 쿠팡 접속 시점에 따라 달라질 수 있으며, 개인 쿠폰가는 제외된 기준입니다."
     },
     {
@@ -454,7 +454,8 @@
     var note = esc(p.note || "");
     var coupang = esc(safeUrl(p.coupang_url));
     var shorts = esc(safeUrl(p.shorts_url));
-    var img = /^https?:\/\//i.test(String(p.image_url || "")) ? esc(p.image_url) : "";
+    // https 절대 URL 또는 사이트 내 상대 경로(./assets/…) 이미지만 허용
+    var img = /^(https?:\/\/|\.\/|assets\/)/i.test(String(p.image_url || "")) ? esc(p.image_url) : "";
 
     var media = img
       ? '<div class="media"><img src="' + img + '" alt="' + title + '" loading="lazy" decoding="async"></div>'
