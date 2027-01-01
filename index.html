@@ -30,6 +30,12 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // ?src=test 로 들어온 검증 트래픽은 GA4에 수집하지 않는다 (운영 클릭 수치 보호)
+  window['ga-disable-G-TPDCQVSMJ2'] = (function () {
+    try {
+      return String(new URLSearchParams(window.location.search).get('src') || '').trim().toLowerCase() === 'test';
+    } catch (e) { return false; }
+  })();
   gtag('config', 'G-TPDCQVSMJ2');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -785,6 +791,54 @@
       });
   }
 
+  // ---- 유입 태그(src·utm) 판별: 영상별 클릭 분리용 GA4 이벤트 파라미터 ----
+  // 링크 예: ?src=yt_profile&utm_source=youtube&utm_medium=profile&utm_campaign=profile
+  //        ?src=yt_08&utm_source=youtube&utm_medium=shorts&utm_campaign=08
+  var SRC_KEY = "salimpick_src";
+  var TAG_RE = /^[a-z0-9_-]{1,40}$/i;
+  function readTag(v) {
+    v = String(v == null ? "" : v).trim();
+    return TAG_RE.test(v) ? v.toLowerCase() : "";
+  }
+  function getSessionTag() {
+    try { return readTag(window.sessionStorage.getItem(SRC_KEY)); } catch (e) { return ""; }
+  }
+  function setSessionTag(v) {
+    try { window.sessionStorage.setItem(SRC_KEY, v); } catch (e) {}
+  }
+  var qs = new URLSearchParams(window.location.search);
+  var qSrc = readTag(qs.get("src"));
+  var qUtmSource = readTag(qs.get("utm_source"));
+  var qUtmMedium = readTag(qs.get("utm_medium"));
+  var qUtmCampaign = readTag(qs.get("utm_campaign"));
+  var qUtmContent = readTag(qs.get("utm_content"));
+  var tagSrc = qSrc;
+  if (!tagSrc && qUtmSource) {
+    tagSrc = (qUtmSource + (qUtmCampaign ? "_" + qUtmCampaign : "")).slice(0, 40);
+  }
+  if (tagSrc) setSessionTag(tagSrc);
+  else tagSrc = getSessionTag();
+  var IS_TEST_TAG = qSrc === "test" || tagSrc === "test";
+  var PLATFORM_MAP = { yt: "youtube", youtube: "youtube", tt: "tiktok", tiktok: "tiktok", x: "x", twitter: "x" };
+  function derivePlatform(src, utmSource) {
+    var m = /^([a-z0-9]+)(?:_|$)/.exec(src || "");
+    if (m && PLATFORM_MAP[m[1]]) return PLATFORM_MAP[m[1]];
+    if (utmSource && PLATFORM_MAP[utmSource]) return PLATFORM_MAP[utmSource];
+    if (utmSource) return utmSource.slice(0, 40);
+    return "direct";
+  }
+  function deriveVideoId(src) {
+    var m = /^[a-z0-9]+_([a-z0-9-]+)$/.exec(src || "");
+    return m ? m[1] : "none";
+  }
+  var tagInfo = {
+    src: tagSrc || "direct",
+    platform: derivePlatform(tagSrc, qUtmSource),
+    video_id: deriveVideoId(tagSrc)
+  };
+  // utm_medium·utm_content 는 GA4가 페이지 URL에서 자동 수집한다(추가 코드 불필요).
+  void qUtmMedium; void qUtmContent;
+
   // GA4 클릭 이벤트 — 쿠팡/쇼츠 이동을 막지 않도록 비동기(beacon)로 전송
   function trackClick(ev) {
     var el = ev.target;
@@ -793,6 +847,7 @@
     }
     if (!el || el === document) return;
     if (typeof gtag !== "function") return;
+    if (IS_TEST_TAG) return; // src=test 검증 클릭은 GA4로 보내지 않는다
     var name = el.getAttribute("data-event");
     var no = el.getAttribute("data-no") || "";
     if (name === "coupang_click") {
@@ -800,11 +855,17 @@
         product_no: no,
         product_title: el.getAttribute("data-title") || "",
         link_url: el.getAttribute("data-url") || "",
+        src: tagInfo.src,
+        platform: tagInfo.platform,
+        video_id: tagInfo.video_id,
         transport_type: "beacon"
       });
     } else if (name === "shorts_click") {
       gtag("event", "shorts_click", {
         product_no: no,
+        src: tagInfo.src,
+        platform: tagInfo.platform,
+        video_id: tagInfo.video_id,
         transport_type: "beacon"
       });
     }
